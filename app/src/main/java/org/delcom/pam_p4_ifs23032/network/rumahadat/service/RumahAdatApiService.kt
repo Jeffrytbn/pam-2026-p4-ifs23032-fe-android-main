@@ -4,16 +4,7 @@ import okhttp3.MultipartBody
 import okhttp3.RequestBody
 import org.delcom.pam_p4_ifs23032.network.data.ResponseMessage
 import org.delcom.pam_p4_ifs23032.network.rumahadat.data.ResponseRumahAdat
-import org.delcom.pam_p4_ifs23032.network.rumahadat.data.ResponseRumahAdatAdd
-import org.delcom.pam_p4_ifs23032.network.rumahadat.data.ResponseRumahAdatList
-import retrofit2.http.DELETE
-import retrofit2.http.GET
-import retrofit2.http.Multipart
-import retrofit2.http.POST
-import retrofit2.http.PUT
-import retrofit2.http.Part
-import retrofit2.http.Path
-import retrofit2.http.Query
+import retrofit2.http.*
 
 interface RumahAdatApiService {
 
@@ -23,7 +14,7 @@ interface RumahAdatApiService {
     ): ResponseMessage<List<ResponseRumahAdat>?>
 
     @Multipart
-    @POST("/rumahadat")
+    @POST("rumahadat")
     suspend fun post(
         @Part("nama") nama: RequestBody,
         @Part("asal") asal: RequestBody,
@@ -31,15 +22,20 @@ interface RumahAdatApiService {
         @Part("ciriKhas") ciriKhas: RequestBody,
         @Part("fungsi") fungsi: RequestBody,
         @Part file: MultipartBody.Part
-    ): ResponseMessage<ResponseRumahAdatAdd?>
+    ): ResponseMessage<String?>
 
     @GET("rumahadat/{id}")
     suspend fun getById(
         @Path("id") id: String
     ): ResponseMessage<ResponseRumahAdat?>
 
+    @GET("rumahadat/{id}/image")
+    suspend fun getImage(
+        @Path("id") id: String
+    ): ResponseMessage<String?>
+
     @Multipart
-    @PUT("/rumahadat/{id}")
+    @PUT("rumahadat/{id}")
     suspend fun put(
         @Path("id") id: String,
         @Part("nama") nama: RequestBody,

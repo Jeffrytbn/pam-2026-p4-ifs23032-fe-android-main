@@ -58,7 +58,7 @@ fun HomeUI(){
         ) {
             Text(
                 style = MaterialTheme.typography.headlineMedium,
-                text = "🏛️ Delcom Rumah Adat 🏛️",
+                text = "🏛️ Rumah Adat 🏛️",
                 color = MaterialTheme.colorScheme.primary,
                 textAlign = TextAlign.Center,
                 modifier = Modifier

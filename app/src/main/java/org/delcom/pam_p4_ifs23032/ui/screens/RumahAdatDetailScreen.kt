@@ -9,9 +9,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import org.delcom.pam_p4_ifs23032.R
 import org.delcom.pam_p4_ifs23032.helper.ConstHelper
 import org.delcom.pam_p4_ifs23032.helper.RouteHelper
 import org.delcom.pam_p4_ifs23032.helper.SuspendHelper
@@ -43,13 +46,20 @@ fun RumahAdatDetailScreen(
         Box(modifier = Modifier.weight(1f)) {
             when (val state = uiState.item) {
                 is RumahAdatUIState.Loading -> {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text("Memuat...") }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text("Memuat...")
+                    }
                 }
+
                 is RumahAdatUIState.Error -> {
-                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) { Text(state.message) }
+                    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                        Text(state.message)
+                    }
                 }
+
                 is RumahAdatUIState.Success -> {
                     val item = state.data
+
                     Column(
                         modifier = Modifier
                             .fillMaxSize()
@@ -60,17 +70,28 @@ fun RumahAdatDetailScreen(
                             contentDescription = item.nama,
                             modifier = Modifier
                                 .fillMaxWidth()
-                                .height(220.dp)
+                                .height(220.dp),
+                            contentScale = ContentScale.Crop,
+                            placeholder = painterResource(R.drawable.img_placeholder),
+                            error = painterResource(R.drawable.img_placeholder)
                         )
+
                         Spacer(Modifier.height(12.dp))
                         Text(item.nama, style = MaterialTheme.typography.headlineSmall)
-                        Text(item.asal, style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            item.asal,
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+
                         Spacer(Modifier.height(12.dp))
                         Text("Deskripsi", style = MaterialTheme.typography.titleMedium)
                         Text(item.deskripsi)
+
                         Spacer(Modifier.height(12.dp))
                         Text("Ciri Khas", style = MaterialTheme.typography.titleMedium)
                         Text(item.ciriKhas)
+
                         Spacer(Modifier.height(12.dp))
                         Text("Fungsi", style = MaterialTheme.typography.titleMedium)
                         Text(item.fungsi)
@@ -83,6 +104,7 @@ fun RumahAdatDetailScreen(
                                 Spacer(Modifier.width(8.dp))
                                 Text("Edit")
                             }
+
                             Button(
                                 onClick = { viewModel.delete(item.id) },
                                 colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error)
@@ -106,9 +128,11 @@ fun RumahAdatDetailScreen(
                 SuspendHelper.showSnackBar(snackbarHost, SuspendHelper.SnackBarType.SUCCESS, state.message)
                 RouteHelper.to(navController, ConstHelper.RouteNames.RumahAdat.path)
             }
+
             is RumahAdatActionUIState.Error -> {
                 SuspendHelper.showSnackBar(snackbarHost, SuspendHelper.SnackBarType.ERROR, state.message)
             }
+
             else -> {}
         }
     }

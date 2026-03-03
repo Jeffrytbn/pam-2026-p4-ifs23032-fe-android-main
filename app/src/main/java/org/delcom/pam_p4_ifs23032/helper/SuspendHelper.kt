@@ -1,15 +1,18 @@
 package org.delcom.pam_p4_ifs23032.helper
 
-import androidx.compose.material3.SnackbarDuration
-import androidx.compose.material3.SnackbarHostState
+import android.util.Log
 import com.google.gson.Gson
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.delcom.pam_p4_ifs23032.network.data.ResponseMessage
 import retrofit2.HttpException
+import androidx.compose.material3.SnackbarHostState
+import androidx.compose.material3.SnackbarDuration
+import androidx.compose.material3.SnackbarHost
 
 object SuspendHelper {
+
     enum class SnackBarType(val title: String) {
         ERROR(title = "error"),
         SUCCESS(title = "success"),
@@ -17,7 +20,7 @@ object SuspendHelper {
         WARNING(title = "warning")
     }
 
-    suspend fun showSnackBar(snackbarHost: SnackbarHostState, type: SnackBarType,  message: String){
+    suspend fun showSnackBar(snackbarHost: SnackbarHostState, type: SnackBarType, message: String) {
         coroutineScope {
             launch {
                 snackbarHost.showSnackbar(
@@ -36,10 +39,13 @@ object SuspendHelper {
 
     suspend fun <T> safeApiCall(apiCall: suspend () -> ResponseMessage<T?>): ResponseMessage<T?> {
         return try {
-            apiCall()
+            val response = apiCall()
+            Log.d("API Response", response.toString())  // Debugging: log response from API
+            response
         } catch (e: HttpException) {
-            val errorResponse = e.response()?.errorBody()?.string()
-            val jsonError = Gson().fromJson(errorResponse, ResponseMessage::class.java)
+            val errorResponse = e.response()?.errorBody()?.string()  // Capture error response
+            Log.e("API Error", errorResponse ?: "Unknown error")  // Log the error response
+            val jsonError = Gson().fromJson(errorResponse, ResponseMessage::class.java)  // Parse the error JSON
 
             ResponseMessage(
                 status = "error",

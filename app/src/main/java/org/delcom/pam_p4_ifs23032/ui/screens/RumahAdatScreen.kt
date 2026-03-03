@@ -7,22 +7,17 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.FloatingActionButton
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
-import androidx.compose.runtime.getValue
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.dp
 import androidx.navigation.NavHostController
 import coil.compose.AsyncImage
+import org.delcom.pam_p4_ifs23032.R
 import org.delcom.pam_p4_ifs23032.helper.ConstHelper
 import org.delcom.pam_p4_ifs23032.helper.RouteHelper
 import org.delcom.pam_p4_ifs23032.helper.ToolsHelper
@@ -71,10 +66,7 @@ fun RumahAdatScreen(
                                     .fillMaxWidth()
                                     .padding(6.dp)
                                     .clickable {
-                                        RouteHelper.to(
-                                            navController,
-                                            "rumah-adat/${item.id}"
-                                        )
+                                        RouteHelper.to(navController, "rumah-adat/${item.id}")
                                     },
                                 elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
                                 colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
@@ -84,11 +76,14 @@ fun RumahAdatScreen(
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
                                     AsyncImage(
-                                        model = ToolsHelper.getRumahAdatImageUrl(item.id),
+                                        model = ToolsHelper.getRumahAdatImageUrl(item.id), // ✅ pakai endpoint image
                                         contentDescription = item.nama,
                                         modifier = Modifier
                                             .size(64.dp)
-                                            .clip(MaterialTheme.shapes.medium)
+                                            .clip(MaterialTheme.shapes.medium),
+                                        contentScale = ContentScale.Crop,
+                                        placeholder = painterResource(R.drawable.img_placeholder),
+                                        error = painterResource(R.drawable.img_placeholder)
                                     )
                                     Spacer(Modifier.width(12.dp))
                                     Column(modifier = Modifier.weight(1f)) {
